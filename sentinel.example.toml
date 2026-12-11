@@ -1,0 +1,15 @@
+# Copy to sentinel.toml and pass with: sentinel analyze -c sentinel.toml ...
+
+# SSH
+bruteforce_attempts = 8        # failed logins ...
+bruteforce_window = 300        # ... within N seconds
+spray_users = 5                # distinct usernames from one IP
+compromise_min_failures = 5    # failures before a success that look suspicious
+
+# Web
+scan_404s = 20                 # 404 responses from one IP ...
+scan_window = 120              # ... within N seconds
+rate_limit = 300               # requests per minute from one IP
+
+min_severity = "low"           # low | medium | high | critical
+allowlist = ["127.0.0.1", "::1", "10.0.0.5"]
